@@ -1,11 +1,7 @@
-import { useState } from 'react'
 import styled from 'styled-components'
 
-interface MyButtonProps {
-  type?: 'primary'
-}
-
-const Button = styled.button`
+// "works", since it's exporting `import styled` instead of `import {styled}`, but it fails at runtime since there is no default export
+export const MyButtonWorks = styled.button`
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
@@ -25,13 +21,3 @@ const Button = styled.button`
   }
 `
 
-export const MyButton: React.FC<MyButtonProps> = ({ type }) => {
-  let [count, setCount] = useState(0)
-  return (
-    <Button onClick={() => setCount(count + 1)}>
-      my button
-      <br /> type: {type}
-      <br /> count: {count}
-    </Button>
-  )
-}
